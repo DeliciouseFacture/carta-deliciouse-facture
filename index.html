@@ -115,7 +115,7 @@
                     Armá tu pedido y enviánoslo directo por WhatsApp
                 </h2>
                 <p class="text-cream/80 text-sm sm:text-base">
-                    Elegí tus pizzas pre listas, empanadas, promo cena o sándwiches de milanesa (<strong class="text-gold-soft">solo o en combo con papas fritas</strong>).
+                    Elegí tus pizzas pre listas, empanadas (media docena o docena), tartas, promo cena o sándwiches de milanesa (<strong class="text-gold-soft">solo o en combo con papas fritas</strong>).
                 </p>
             </div>
             <div class="absolute -right-4 -bottom-6 text-8xl sm:text-9xl opacity-10 select-none pointer-events-none">
@@ -152,7 +152,7 @@
                         Presupuestos para Eventos y Catering
                     </h2>
                     <p class="text-cream/85 text-sm sm:text-base leading-relaxed">
-                        Ideal para <strong class="text-gold-soft">cumpleaños, reuniones y cenas</strong> de <strong class="text-gold">10 a 30 personas</strong>. Armamos opciones personalizadas con nuestras pizzas, empanadas, sándwiches y cocina 100% artesanal.
+                        Ideal para <strong class="text-gold-soft">cumpleaños, reuniones y cenas</strong> de <strong class="text-gold">10 a 30 personas</strong>. Armamos opciones personalizadas con nuestras pizzas, empanadas, tartas, sándwiches y cocina 100% artesanal.
                     </p>
                 </div>
                 <div class="shrink-0 w-full md:w-auto">
@@ -388,12 +388,41 @@
             "Todas",
             "Pizzas Pre Listas",
             "Empanadas",
+            "Tartas",
             "Promo Cena",
             "Sándwiches de Milanesa"
         ];
 
         /**
-         * Catálogo exacto con precios actualizados y selector de variantes para Sándwiches
+         * Lista rápida de precios editables (en ARS)
+         */
+        const PRICE_LIST = {
+            pizzaMuzza: 9000,
+            pizzaMuzzaHuevo: 10500,
+            pizzaMuzzaJamon: 12000,
+            pizzaCalabreza: 14000,
+
+            empCarneMedia: 9000,
+            empCarneDocena: 17000,
+            empPolloMedia: 8000,
+            empPolloDocena: 15000,
+            empJyqMedia: 10000,
+            empJyqDocena: 20000,
+
+            tartaJyq: 22000,
+            tartaPollo: 18000,
+            tartaVerdura: 24000,
+
+            promoCena: 27000,
+
+            milaPolloSolo: 7000,
+            milaPolloCombo: 12500,
+            milaCerdoSolo: 8500,
+            milaCerdoCombo: 14000
+        };
+
+        /**
+         * Catálogo exacto con precios actualizados, medias docenas, tartas y variantes para Sándwiches
          */
         const PRODUCTS = [
             // Pizzas Pre Listas
@@ -402,7 +431,7 @@
                 category: "Pizzas Pre Listas",
                 name: "Muzzarella",
                 description: "Pizza pre lista artesanal con abundante muzzarella y salsa casera.",
-                price: 9000,
+                price: PRICE_LIST.pizzaMuzza,
                 emoji: "🍕"
             },
             {
@@ -410,7 +439,7 @@
                 category: "Pizzas Pre Listas",
                 name: "Muzzarella y huevo",
                 description: "Nuestra clásica muzzarella artesanal con huevo.",
-                price: 10500,
+                price: PRICE_LIST.pizzaMuzzaHuevo,
                 emoji: "🥚"
             },
             {
@@ -418,7 +447,7 @@
                 category: "Pizzas Pre Listas",
                 name: "Muzzarella y jamón",
                 description: "Abundante muzzarella derretida con jamón cocido.",
-                price: 12000,
+                price: PRICE_LIST.pizzaMuzzaJamon,
                 emoji: "🧀"
             },
             {
@@ -426,34 +455,84 @@
                 category: "Pizzas Pre Listas",
                 name: "Calabreza",
                 description: "Muzzarella artesanal con fetas de calabreza bien sabrosa.",
-                price: 14000,
+                price: PRICE_LIST.pizzaCalabreza,
                 emoji: "🌶️"
             },
 
-            // Empanadas (por docena)
+            // Empanadas (media docena y docena)
+            {
+                id: "emp-carne-media",
+                category: "Empanadas",
+                name: "Empanadas de Carne (Media docena)",
+                description: "6 empanadas artesanales de carne bien jugosas.",
+                price: PRICE_LIST.empCarneMedia,
+                emoji: "🥟"
+            },
             {
                 id: "emp-carne",
                 category: "Empanadas",
                 name: "Empanadas de Carne (Docena)",
-                description: "Docena de empanadas artesanales de carne bien jugosas.",
-                price: 17000,
+                description: "12 empanadas artesanales de carne bien jugosas.",
+                price: PRICE_LIST.empCarneDocena,
+                emoji: "🥟"
+            },
+            {
+                id: "emp-pollo-media",
+                category: "Empanadas",
+                name: "Empanadas de Pollo (Media docena)",
+                description: "6 empanadas caseras de pollo bien condimentado.",
+                price: PRICE_LIST.empPolloMedia,
                 emoji: "🥟"
             },
             {
                 id: "emp-pollo",
                 category: "Empanadas",
                 name: "Empanadas de Pollo (Docena)",
-                description: "Docena de empanadas caseras de pollo bien condimentado.",
-                price: 15000,
+                description: "12 empanadas caseras de pollo bien condimentado.",
+                price: PRICE_LIST.empPolloDocena,
                 emoji: "🥟"
+            },
+            {
+                id: "emp-jyq-media",
+                category: "Empanadas",
+                name: "Empanadas de J&Q (Media docena)",
+                description: "6 empanadas rellenas de jamón y queso.",
+                price: PRICE_LIST.empJyqMedia,
+                emoji: "🧀"
             },
             {
                 id: "emp-jyq",
                 category: "Empanadas",
                 name: "Empanadas de J&Q (Jamón y Queso - Docena)",
-                description: "Docena de empanadas rellenas de jamón y queso.",
-                price: 20000,
+                description: "12 empanadas rellenas de jamón y queso.",
+                price: PRICE_LIST.empJyqDocena,
                 emoji: "🧀"
+            },
+
+            // Tartas
+            {
+                id: "tarta-jyq",
+                category: "Tartas",
+                name: "Tarta de Jamón y Queso",
+                description: "Masa casera dorada con relleno cremoso de jamón y queso.",
+                price: PRICE_LIST.tartaJyq,
+                emoji: "🥧"
+            },
+            {
+                id: "tarta-pollo",
+                category: "Tartas",
+                name: "Tarta de Pollo",
+                description: "Masa casera dorada rellena de pollo bien condimentado.",
+                price: PRICE_LIST.tartaPollo,
+                emoji: "🥧"
+            },
+            {
+                id: "tarta-verdura",
+                category: "Tartas",
+                name: "Tarta de Verdura",
+                description: "Clásica tarta artesanal de acelga/espinaca bien condimentada.",
+                price: PRICE_LIST.tartaVerdura,
+                emoji: "🥬"
             },
 
             // Promo Cena
@@ -462,7 +541,7 @@
                 category: "Promo Cena",
                 name: "2 Muzzas + 6 Empanadas de carne",
                 description: "¡La solución para la cena! Rápido, práctico y rendidor para compartir.",
-                price: 27000,
+                price: PRICE_LIST.promoCena,
                 emoji: "🔥",
                 badge: "Promo Cena"
             },
@@ -475,8 +554,8 @@
                 description: "Súper crujiente, abundante y 100% casero. Elegí si lo querés solo o en combo.",
                 emoji: "🥪",
                 variants: [
-                    { key: "solo", label: "Solo", price: 7000 },
-                    { key: "combo", label: "Combo con papas fritas", price: 12500 }
+                    { key: "solo", label: "Solo", price: PRICE_LIST.milaPolloSolo },
+                    { key: "combo", label: "Combo con papas fritas", price: PRICE_LIST.milaPolloCombo }
                 ]
             },
             {
@@ -486,8 +565,8 @@
                 description: "Súper crujiente, abundante y 100% casero. Elegí si lo querés solo o en combo.",
                 emoji: "🥪",
                 variants: [
-                    { key: "solo", label: "Solo", price: 8500 },
-                    { key: "combo", label: "Combo con papas fritas", price: 14000 }
+                    { key: "solo", label: "Solo", price: PRICE_LIST.milaCerdoSolo },
+                    { key: "combo", label: "Combo con papas fritas", price: PRICE_LIST.milaCerdoCombo }
                 ]
             }
         ];
@@ -524,11 +603,12 @@
 
         function renderCategories() {
             const container = document.getElementById("category-tabs");
-            container.innerHTML = CATEGORIES.map(cat => {
+            container.innerHTML = CATEGORIES.map((cat, index) => {
                 const isActive = cat === selectedCategory;
                 return `
                     <button
-                        onclick="selectCategory('${cat}')"
+                        type="button"
+                        onclick="selectCategoryByIndex(${index})"
                         class="whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold transition cursor-pointer ${
                             isActive
                                 ? 'bg-gold text-obsidian shadow-md'
@@ -540,7 +620,9 @@
             }).join("");
         }
 
-        function selectCategory(cat) {
+        function selectCategoryByIndex(index) {
+            const cat = CATEGORIES[index];
+            if (!cat) return;
             selectedCategory = cat;
             renderCategories();
             renderProducts();
