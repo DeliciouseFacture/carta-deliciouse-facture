@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deliciouse Facture Cocina Artesanal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes: Playfair Display (artesanal elegante) e Inter (limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Paleta oscura y elegante solicitada -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#111111',
+                        charcoal: '#1A1A1A',
+                        carddark: '#221E1C',
+                        gold: '#D4AF37',
+                        'gold-soft': '#E6D28B',
+                        terracotta: '#C85A32',
+                        'terracotta-dark': '#A64623',
+                        cream: '#F5EFE6',
+                        whatsapp: '#25D366',
+                        'whatsapp-dark': '#1DA851',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ocultar scrollbar en pestañas de categorías */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-cream font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- ENCABEZADO / HEADER -->
+    <header class="sticky top-0 z-30 bg-obsidian/95 backdrop-blur-md border-b border-gold/25 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <!-- Logo circular con imagen local y respaldo SVG dorado -->
+                <div class="w-12 h-12 rounded-full bg-obsidian border-2 border-gold shadow-lg overflow-hidden shrink-0 flex items-center justify-center relative">
+                    <img
+                        src="1000140031.jpg"
+                        alt="Logo Deliciouse Facture Cocina Artesanal"
+                        class="w-full h-full object-cover"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    >
+                    <svg class="hidden w-10 h-10 text-gold" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2" stroke-opacity="0.85"/>
+                        <path d="M22 30c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M20 30h24v6H20z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.15"/>
+                        <path d="M16 42c4-3 10-4 16-4s12 1 16 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M13 24c1 5 3 9 6 12M51 24c-1 5-3 9-6 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        <text x="32" y="51" text-anchor="middle" fill="currentColor" font-size="6.5" font-weight="bold" font-family="serif">DF</text>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-serif font-bold text-lg sm:text-2xl leading-tight text-gold tracking-wide">
+                        Deliciouse Facture Cocina Artesanal
+                    </h1>
+                    <p class="text-xs sm:text-sm text-cream/80 font-medium">
+                        Concordia, Entre Ríos • WhatsApp: <a href="https://wa.me/5493454016802" target="_blank" class="text-gold-soft font-semibold hover:underline">3454016802</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Botón de Carrito en Header -->
+            <button id="header-cart-btn" onclick="openCart()" class="relative bg-carddark hover:bg-carddark/80 border border-gold/40 active:scale-95 transition text-cream px-4 py-2.5 rounded-2xl flex items-center gap-2 font-semibold text-sm shadow-md cursor-pointer shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span class="hidden sm:inline">Mi pedido</span>
+                <span id="header-cart-count" class="bg-terracotta text-white text-xs font-bold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- BANNER DE BIENVENIDA -->
+    <section class="max-w-5xl mx-auto w-full px-4 pt-5 pb-2">
+        <div class="bg-gradient-to-br from-charcoal via-carddark to-[#2D1D16] border border-gold/30 text-cream rounded-3xl p-5 sm:p-7 shadow-xl relative overflow-hidden">
+            <div class="relative z-10 max-w-2xl">
+                <span class="inline-block bg-gold/15 border border-gold/40 text-gold text-xs font-semibold px-3 py-1 rounded-full mb-3 tracking-wider uppercase">
+                    Concordia • Cocina Artesanal
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2 leading-snug text-cream">
+                    Armá tu pedido y enviánoslo directo por WhatsApp
+                </h2>
+                <p class="text-cream/80 text-sm sm:text-base">
+                    Elegí tus pizzas pre listas, empanadas, promo cena o sándwiches de milanesa (<strong class="text-gold-soft">solo o en combo con papas fritas</strong>).
+                </p>
+            </div>
+            <div class="absolute -right-4 -bottom-6 text-8xl sm:text-9xl opacity-10 select-none pointer-events-none">
+                🍕
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTROS DE CATEGORÍAS -->
+    <nav class="sticky top-[68px] sm:top-[72px] z-20 bg-obsidian/95 backdrop-blur-sm py-3 border-b border-gold/20">
+        <div class="max-w-5xl mx-auto px-4">
+            <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- Las pestañas se generan dinámicamente -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- CATÁLOGO DE PRODUCTOS -->
+    <main class="max-w-5xl mx-auto w-full px-4 py-6 flex-1 pb-12">
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <!-- Las tarjetas se generan dinámicamente -->
+        </div>
+    </main>
+
+    <!-- APARTADO DESTACADO: PRESUPUESTOS PARA EVENTOS Y CATERING -->
+    <section id="eventos" class="max-w-5xl mx-auto w-full px-4 pb-20 sm:pb-12">
+        <div class="bg-gradient-to-br from-carddark via-charcoal to-[#2D1D16] border border-gold/45 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+            <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 bg-gold/15 border border-gold/40 text-gold text-xs font-semibold px-3 py-1 rounded-full mb-3 tracking-wider uppercase">
+                        🎉 Servicio Especial
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cream leading-snug mb-2">
+                        Presupuestos para Eventos y Catering
+                    </h2>
+                    <p class="text-cream/85 text-sm sm:text-base leading-relaxed">
+                        Ideal para <strong class="text-gold-soft">cumpleaños, reuniones y cenas</strong> de <strong class="text-gold">10 a 30 personas</strong>. Armamos opciones personalizadas con nuestras pizzas, empanadas, sándwiches y cocina 100% artesanal.
+                    </p>
+                </div>
+                <div class="shrink-0 w-full md:w-auto">
+                    <button
+                        onclick="requestEventQuote()"
+                        class="w-full md:w-auto bg-whatsapp hover:bg-whatsapp-dark active:scale-95 transition text-white font-bold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2.5 shadow-lg text-sm sm:text-base cursor-pointer">
+                        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                        Consultar presupuesto por WhatsApp
+                    </button>
+                </div>
+            </div>
+            <div class="absolute -right-6 -bottom-8 text-8xl opacity-10 select-none pointer-events-none">
+                🍽️
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-charcoal border-t border-gold/25 py-8 px-4 text-center pb-28 sm:pb-10">
+        <div class="max-w-5xl mx-auto flex flex-col items-center">
+            <!-- Logo circular en pie de página -->
+            <div class="w-16 h-16 rounded-full bg-obsidian border-2 border-gold shadow-md overflow-hidden mb-3 flex items-center justify-center">
+                <img
+                    src="1000140031.jpg"
+                    alt="Logo Deliciouse Facture Cocina Artesanal"
+                    class="w-full h-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                >
+                <svg class="hidden w-12 h-12 text-gold" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2" stroke-opacity="0.85"/>
+                    <path d="M22 30c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M20 30h24v6H20z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.15"/>
+                    <path d="M16 42c4-3 10-4 16-4s12 1 16 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M13 24c1 5 3 9 6 12M51 24c-1 5-3 9-6 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <text x="32" y="51" text-anchor="middle" fill="currentColor" font-size="6.5" font-weight="bold" font-family="serif">DF</text>
+                </svg>
+            </div>
+            <p class="font-serif font-bold text-gold text-xl tracking-wide">Deliciouse Facture Cocina Artesanal</p>
+            <p class="text-sm text-cream/75 mt-1">Concordia, Entre Ríos</p>
+            <p class="text-sm text-gold-soft mt-2 font-medium">
+                Pedidos y presupuestos por WhatsApp: <a href="https://wa.me/5493454016802" target="_blank" class="underline hover:text-gold font-semibold">3454016802</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- BARRA INFERIOR FLOTANTE -->
+    <div id="floating-cart-bar" class="fixed bottom-4 left-4 right-4 z-30 max-w-xl mx-auto hidden transition-all">
+        <button onclick="openCart()" class="w-full bg-carddark hover:bg-[#2A2421] active:scale-[0.98] transition text-cream rounded-2xl p-3.5 px-5 shadow-2xl flex items-center justify-between border border-gold/45 cursor-pointer">
+            <div class="flex items-center gap-3">
+                <span id="floating-cart-count" class="bg-terracotta text-white font-bold text-sm w-8 h-8 rounded-xl flex items-center justify-center">0</span>
+                <div class="text-left">
+                    <p class="text-xs text-cream/75 font-medium leading-none">Tu pedido</p>
+                    <p id="floating-cart-total" class="text-base font-bold text-gold leading-tight mt-0.5">$0</p>
+                </div>
+            </div>
+            <span class="font-semibold text-sm flex items-center gap-1.5 text-obsidian bg-gold px-3.5 py-2 rounded-xl">
+                Ver pedido
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </span>
+        </button>
+    </div>
+
+    <!-- MODAL / DRAWER DEL CARRITO Y CHECKOUT -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <!-- Fondo oscuro -->
+        <div onclick="closeCart()" class="absolute inset-0 bg-black/80 backdrop-blur-xs"></div>
+
+        <!-- Panel deslizable -->
+        <div class="absolute inset-x-0 bottom-0 sm:inset-y-4 sm:right-4 sm:left-auto sm:w-full sm:max-w-lg bg-charcoal border border-gold/30 rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col max-h-[92vh] sm:max-h-[calc(100vh-2rem)] animate-slide-up sm:animate-fade-in overflow-hidden">
+            
+            <!-- Header del modal -->
+            <div class="px-5 py-4 bg-carddark border-b border-gold/25 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="font-serif font-bold text-xl text-gold">Tu Pedido</h3>
+                    <p class="text-xs text-cream/70">Revisá los detalles antes de enviar por WhatsApp</p>
+                </div>
+                <button onclick="closeCart()" class="w-9 h-9 rounded-full bg-obsidian/70 hover:bg-gold/20 flex items-center justify-center text-cream transition cursor-pointer" aria-label="Cerrar">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Cuerpo con scroll -->
+            <div id="cart-body" class="flex-1 overflow-y-auto px-5 py-4 space-y-6">
+                
+                <!-- 1. Lista de productos -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-xs uppercase tracking-wider text-gold">1. Productos elegidos</h4>
+                        <button onclick="clearCart()" id="clear-cart-btn" class="text-xs text-terracotta hover:underline font-medium cursor-pointer">Vaciar carrito</button>
+                    </div>
+                    <div id="cart-items-list" class="space-y-3">
+                        <!-- Items del carrito -->
+                    </div>
+                    <div id="empty-cart-message" class="hidden text-center py-8 bg-carddark/50 rounded-2xl border border-dashed border-gold/25">
+                        <p class="text-4xl mb-2">🛒</p>
+                        <p class="font-semibold text-cream">Tu carrito está vacío</p>
+                        <p class="text-sm text-cream/65 mt-1">Agregá algo rico de la carta para empezar.</p>
+                    </div>
+                </div>
+
+                <!-- Secciones de checkout -->
+                <div id="checkout-sections" class="space-y-6">
+                    
+                    <!-- Total -->
+                    <div class="bg-carddark rounded-2xl p-4 flex items-center justify-between border border-gold/30">
+                        <span class="font-semibold text-cream">Total del pedido</span>
+                        <span id="cart-subtotal" class="font-bold text-2xl text-gold">$0</span>
+                    </div>
+
+                    <!-- 2. Modalidad de entrega -->
+                    <div>
+                        <h4 class="font-bold text-xs uppercase tracking-wider text-gold mb-3">2. Modalidad de entrega</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="deliveryType" value="Retiro por el local" checked onchange="toggleDeliveryFields()" class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl border-2 border-gold/15 bg-carddark peer-checked:border-gold peer-checked:bg-gold/10 text-center transition">
+                                    <span class="text-2xl block mb-1">🏪</span>
+                                    <span class="font-semibold text-sm text-cream block">Retiro por el local</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="deliveryType" value="Envío a domicilio" onchange="toggleDeliveryFields()" class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl border-2 border-gold/15 bg-carddark peer-checked:border-gold peer-checked:bg-gold/10 text-center transition">
+                                    <span class="text-2xl block mb-1">🛵</span>
+                                    <span class="font-semibold text-sm text-cream block">Envío a domicilio</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Campo dirección obligatorio si elige envío -->
+                        <div id="address-container" class="hidden mt-3 animate-fade-in">
+                            <label for="customer-address" class="block text-sm font-semibold text-cream mb-1.5">
+                                Dirección y referencia <span class="text-terracotta">*</span>
+                            </label>
+                            <input type="text" id="customer-address" placeholder="Ej: Calle, altura, barrio o referencias" class="w-full px-4 py-3 rounded-xl border border-gold/25 bg-obsidian text-cream placeholder:text-cream/40 focus:outline-none focus:ring-2 focus:ring-gold text-sm">
+                        </div>
+                    </div>
+
+                    <!-- 3. Medio de pago -->
+                    <div>
+                        <h4 class="font-bold text-xs uppercase tracking-wider text-gold mb-3">3. Medio de pago</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="paymentType" value="Transferencia" checked onchange="togglePaymentFields()" class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl border-2 border-gold/15 bg-carddark peer-checked:border-gold peer-checked:bg-gold/10 text-center transition">
+                                    <span class="text-2xl block mb-1">🏦</span>
+                                    <span class="font-semibold text-sm text-cream block">Transferencia</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="paymentType" value="Efectivo" onchange="togglePaymentFields()" class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl border-2 border-gold/15 bg-carddark peer-checked:border-gold peer-checked:bg-gold/10 text-center transition">
+                                    <span class="text-2xl block mb-1">💵</span>
+                                    <span class="font-semibold text-sm text-cream block">Efectivo</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div id="transfer-note" class="mt-3 p-3 rounded-xl bg-gold/10 border border-gold/30 text-xs text-cream/85 flex items-start gap-2">
+                            <span class="text-base leading-none">ℹ️</span>
+                            <p>Al enviarnos el pedido por WhatsApp, te pasamos el <strong class="text-gold">Alias / CBU</strong> para transferir y enviarnos el comprobante.</p>
+                        </div>
+
+                        <div id="cash-change-container" class="hidden mt-3 animate-fade-in">
+                            <label for="cash-amount" class="block text-sm font-semibold text-cream mb-1.5">
+                                ¿Con cuánto abonás? <span class="text-xs font-normal text-cream/60">(opcional)</span>
+                            </label>
+                            <input type="text" id="cash-amount" placeholder="Ej: Con $20.000 o pago justo" class="w-full px-4 py-3 rounded-xl border border-gold/25 bg-obsidian text-cream placeholder:text-cream/40 focus:outline-none focus:ring-2 focus:ring-gold text-sm">
+                        </div>
+                    </div>
+
+                    <!-- 4. Datos del cliente -->
+                    <div class="space-y-3">
+                        <h4 class="font-bold text-xs uppercase tracking-wider text-gold">4. Tus datos</h4>
+                        <div>
+                            <label for="customer-name" class="block text-sm font-semibold text-cream mb-1.5">
+                                Nombre del cliente <span class="text-terracotta">*</span>
+                            </label>
+                            <input type="text" id="customer-name" placeholder="¿A nombre de quién preparamos el pedido?" class="w-full px-4 py-3 rounded-xl border border-gold/25 bg-obsidian text-cream placeholder:text-cream/40 focus:outline-none focus:ring-2 focus:ring-gold text-sm">
+                        </div>
+                        <div>
+                            <label for="customer-notes" class="block text-sm font-semibold text-cream mb-1.5">
+                                Notas adicionales <span class="text-xs font-normal text-cream/60">(opcional)</span>
+                            </label>
+                            <textarea id="customer-notes" rows="2" placeholder="Ej: Sin lechuga, bien crujiente, horario preferido..." class="w-full px-4 py-3 rounded-xl border border-gold/25 bg-obsidian text-cream placeholder:text-cream/40 focus:outline-none focus:ring-2 focus:ring-gold text-sm resize-none"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Footer fijo del modal -->
+            <div id="cart-footer" class="p-4 sm:p-5 bg-carddark border-t border-gold/25 space-y-2.5 shrink-0">
+                <button onclick="sendWhatsAppOrder()" class="w-full bg-whatsapp hover:bg-whatsapp-dark active:scale-[0.98] transition text-white font-bold py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5 shadow-lg text-base cursor-pointer">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                    </svg>
+                    Enviar pedido por WhatsApp
+                </button>
+                <button onclick="copyOrderSummary()" class="w-full bg-obsidian/70 hover:bg-obsidian border border-gold/30 text-gold-soft font-semibold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    Copiar resumen del pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST DE NOTIFICACIÓN -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] bg-carddark border border-gold/50 text-cream px-5 py-3 rounded-2xl shadow-2xl text-sm font-medium hidden items-center gap-2 transition-all">
+        <span id="toast-icon">✅</span>
+        <span id="toast-message">Mensaje</span>
+    </div>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        /**
+         * Número de WhatsApp oficial de Deliciouse Facture Cocina Artesanal
+         */
+        const WHATSAPP_NUMBER = "5493454016802";
+
+        /**
+         * Categorías en pestañas
+         */
+        const CATEGORIES = [
+            "Todas",
+            "Pizzas Pre Listas",
+            "Empanadas",
+            "Promo Cena",
+            "Sándwiches de Milanesa"
+        ];
+
+        /**
+         * Catálogo exacto con precios actualizados y selector de variantes para Sándwiches
+         */
+        const PRODUCTS = [
+            // Pizzas Pre Listas
+            {
+                id: "pizza-muzza",
+                category: "Pizzas Pre Listas",
+                name: "Muzzarella",
+                description: "Pizza pre lista artesanal con abundante muzzarella y salsa casera.",
+                price: 9000,
+                emoji: "🍕"
+            },
+            {
+                id: "pizza-muzza-huevo",
+                category: "Pizzas Pre Listas",
+                name: "Muzzarella y huevo",
+                description: "Nuestra clásica muzzarella artesanal con huevo.",
+                price: 10500,
+                emoji: "🥚"
+            },
+            {
+                id: "pizza-muzza-jamon",
+                category: "Pizzas Pre Listas",
+                name: "Muzzarella y jamón",
+                description: "Abundante muzzarella derretida con jamón cocido.",
+                price: 12000,
+                emoji: "🧀"
+            },
+            {
+                id: "pizza-calabreza",
+                category: "Pizzas Pre Listas",
+                name: "Calabreza",
+                description: "Muzzarella artesanal con fetas de calabreza bien sabrosa.",
+                price: 14000,
+                emoji: "🌶️"
+            },
+
+            // Empanadas (por docena)
+            {
+                id: "emp-carne",
+                category: "Empanadas",
+                name: "Empanadas de Carne (Docena)",
+                description: "Docena de empanadas artesanales de carne bien jugosas.",
+                price: 17000,
+                emoji: "🥟"
+            },
+            {
+                id: "emp-pollo",
+                category: "Empanadas",
+                name: "Empanadas de Pollo (Docena)",
+                description: "Docena de empanadas caseras de pollo bien condimentado.",
+                price: 15000,
+                emoji: "🥟"
+            },
+            {
+                id: "emp-jyq",
+                category: "Empanadas",
+                name: "Empanadas de J&Q (Jamón y Queso - Docena)",
+                description: "Docena de empanadas rellenas de jamón y queso.",
+                price: 20000,
+                emoji: "🧀"
+            },
+
+            // Promo Cena
+            {
+                id: "promo-cena",
+                category: "Promo Cena",
+                name: "2 Muzzas + 6 Empanadas de carne",
+                description: "¡La solución para la cena! Rápido, práctico y rendidor para compartir.",
+                price: 27000,
+                emoji: "🔥",
+                badge: "Promo Cena"
+            },
+
+            // Sándwiches de Milanesa (con selector visual Solo / Combo con papas fritas)
+            {
+                id: "sand-mila-pollo",
+                category: "Sándwiches de Milanesa",
+                name: "Milanesa de pollo",
+                description: "Súper crujiente, abundante y 100% casero. Elegí si lo querés solo o en combo.",
+                emoji: "🥪",
+                variants: [
+                    { key: "solo", label: "Solo", price: 7000 },
+                    { key: "combo", label: "Combo con papas fritas", price: 12500 }
+                ]
+            },
+            {
+                id: "sand-mila-cerdo",
+                category: "Sándwiches de Milanesa",
+                name: "Milanesa de cerdo",
+                description: "Súper crujiente, abundante y 100% casero. Elegí si lo querés solo o en combo.",
+                emoji: "🥪",
+                variants: [
+                    { key: "solo", label: "Solo", price: 8500 },
+                    { key: "combo", label: "Combo con papas fritas", price: 14000 }
+                ]
+            }
+        ];
+
+        // Estado de la app
+        let selectedCategory = "Todas";
+        let selectedVariants = {
+            "sand-mila-pollo": "solo",
+            "sand-mila-cerdo": "solo"
+        };
+        let cart = {};
+
+        const formatARS = (amount) => {
+            return new Intl.NumberFormat('es-AR', {
+                style: 'currency',
+                currency: 'ARS',
+                maximumFractionDigits: 0
+            }).format(amount);
+        };
+
+        let toastTimer;
+        function showToast(message, icon = "✅") {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-message").textContent = message;
+            document.getElementById("toast-icon").textContent = icon;
+            toast.classList.remove("hidden");
+            toast.classList.add("flex", "animate-fade-in");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("flex");
+            }, 2600);
+        }
+
+        function renderCategories() {
+            const container = document.getElementById("category-tabs");
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === selectedCategory;
+                return `
+                    <button
+                        onclick="selectCategory('${cat}')"
+                        class="whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold transition cursor-pointer ${
+                            isActive
+                                ? 'bg-gold text-obsidian shadow-md'
+                                : 'bg-carddark text-cream/80 border border-gold/25 hover:border-gold/60'
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCategory(cat) {
+            selectedCategory = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        function selectVariant(productId, variantKey) {
+            selectedVariants[productId] = variantKey;
+            renderProducts();
+        }
+
+        function getCartKey(product, variantKey = null) {
+            return variantKey ? `${product.id}__${variantKey}` : product.id;
+        }
+
+        function addProductToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            if (product.variants) {
+                const chosenKey = selectedVariants[product.id] || product.variants[0].key;
+                const variant = product.variants.find(v => v.key === chosenKey);
+                const key = getCartKey(product, variant.key);
+                if (!cart[key]) {
+                    cart[key] = {
+                        productId: product.id,
+                        name: product.name,
+                        variantLabel: variant.label,
+                        price: variant.price,
+                        emoji: product.emoji,
+                        qty: 0
+                    };
+                }
+                cart[key].qty += 1;
+                showToast(`Agregaste: ${product.name} (${variant.label})`, "🥪");
+            } else {
+                const key = getCartKey(product);
+                if (!cart[key]) {
+                    cart[key] = {
+                        productId: product.id,
+                        name: product.name,
+                        variantLabel: null,
+                        price: product.price,
+                        emoji: product.emoji,
+                        qty: 0
+                    };
+                }
+                cart[key].qty += 1;
+                showToast(`Agregaste: ${product.name}`, product.emoji);
+            }
+            updateUI();
+        }
+
+        function updateCartKeyQty(key, delta) {
+            if (!cart[key]) return;
+            cart[key].qty += delta;
+            if (cart[key].qty <= 0) {
+                delete cart[key];
+            }
+            updateUI();
+        }
+
+        function removeCartItem(key) {
+            delete cart[key];
+            updateUI();
+            showToast("Producto eliminado", "🗑️");
+        }
+
+        function clearCart() {
+            cart = {};
+            updateUI();
+            showToast("Carrito vaciado", "🗑️");
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById("products-grid");
+            const filtered = selectedCategory === "Todas"
+                ? PRODUCTS
+                : PRODUCTS.filter(p => p.category === selectedCategory);
+
+            grid.innerHTML = filtered.map(product => {
+                // Producto con variantes (Sándwiches de Milanesa)
+                if (product.variants) {
+                    const activeKey = selectedVariants[product.id] || product.variants[0].key;
+                    const activeVariant = product.variants.find(v => v.key === activeKey);
+                    const cartKey = getCartKey(product, activeVariant.key);
+                    const qtyInCart = cart[cartKey] ? cart[cartKey].qty : 0;
+
+                    return `
+                        <article class="bg-carddark rounded-3xl p-4 sm:p-5 border border-gold/25 shadow-lg hover:border-gold/55 transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-3 mb-3">
+                                    <div class="w-12 h-12 rounded-2xl bg-obsidian border border-gold/30 flex items-center justify-center text-2xl shrink-0">
+                                        ${product.emoji}
+                                    </div>
+                                    <span class="text-[11px] font-semibold uppercase tracking-wide text-gold bg-gold/10 border border-gold/25 px-2.5 py-1 rounded-full">
+                                        ${product.category}
+                                    </span>
+                                </div>
+                                <h3 class="font-bold text-cream text-base sm:text-lg leading-snug">
+                                    ${product.name}
+                                </h3>
+                                <p class="text-sm text-cream/70 mt-1.5 leading-relaxed">
+                                    ${product.description}
+                                </p>
+
+                                <!-- Selector visual Solo / Combo con papas fritas -->
+                                <div class="mt-4">
+                                    <p class="text-[11px] font-semibold uppercase tracking-wider text-gold-soft mb-2">
+                                        Elegí una opción:
+                                    </p>
+                                    <div class="grid grid-cols-1 gap-2">
+                                        ${product.variants.map(v => {
+                                            const isSelected = v.key === activeKey;
+                                            return `
+                                                <button
+                                                    type="button"
+                                                    onclick="selectVariant('${product.id}', '${v.key}')"
+                                                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl border text-left transition cursor-pointer ${
+                                                        isSelected
+                                                            ? 'border-gold bg-gold/15 text-cream shadow-sm'
+                                                            : 'border-gold/15 bg-obsidian/60 text-cream/70 hover:border-gold/40'
+                                                    }">
+                                                    <span class="flex items-center gap-2 text-sm font-semibold">
+                                                        <span class="w-4 h-4 rounded-full border flex items-center justify-center ${isSelected ? 'border-gold' : 'border-cream/40'}">
+                                                            ${isSelected ? '<span class="w-2 h-2 rounded-full bg-gold"></span>' : ''}
+                                                        </span>
+                                                        ${v.label}
+                                                    </span>
+                                                    <span class="font-bold text-sm ${isSelected ? 'text-gold' : 'text-cream/80'}">${formatARS(v.price)}</span>
+                                                </button>
+                                            `;
+                                        }).join("")}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-gold/15 flex items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-[11px] text-cream/60 leading-none">${activeVariant.label}</p>
+                                    <span class="font-bold text-lg text-gold">
+                                        ${formatARS(activeVariant.price)}
+                                    </span>
+                                </div>
+
+                                <div class="flex items-center gap-2">
+                                    ${qtyInCart > 0 ? `
+                                        <div class="flex items-center gap-1 bg-obsidian rounded-xl p-1 border border-gold/30">
+                                            <button onclick="updateCartKeyQty('${cartKey}', -1)" class="w-8 h-8 rounded-lg bg-carddark text-cream font-bold hover:bg-gold/20 flex items-center justify-center cursor-pointer">−</button>
+                                            <span class="w-6 text-center font-bold text-sm text-gold">${qtyInCart}</span>
+                                            <button onclick="updateCartKeyQty('${cartKey}', 1)" class="w-8 h-8 rounded-lg bg-terracotta text-white font-bold hover:bg-terracotta-dark flex items-center justify-center cursor-pointer">+</button>
+                                        </div>
+                                    ` : `
+                                        <button
+                                            onclick="addProductToCart('${product.id}')"
+                                            class="bg-terracotta hover:bg-terracotta-dark active:scale-95 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition shadow-md cursor-pointer">
+                                            + Agregar
+                                        </button>
+                                    `}
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }
+
+                // Producto simple
+                const key = getCartKey(product);
+                const qty = cart[key] ? cart[key].qty : 0;
+                const isPromo = product.category === "Promo Cena";
+
+                return `
+                    <article class="bg-carddark rounded-3xl p-4 sm:p-5 border ${isPromo ? 'border-terracotta/80 bg-gradient-to-br from-carddark to-[#2E1A14]' : 'border-gold/20'} shadow-lg hover:border-gold/55 transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <div class="w-12 h-12 rounded-2xl bg-obsidian border ${isPromo ? 'border-terracotta/60' : 'border-gold/25'} flex items-center justify-center text-2xl shrink-0">
+                                    ${product.emoji}
+                                </div>
+                                <span class="text-[11px] font-semibold uppercase tracking-wide ${isPromo ? 'bg-terracotta text-white' : 'text-gold bg-gold/10 border border-gold/25'} px-2.5 py-1 rounded-full">
+                                    ${product.badge || product.category}
+                                </span>
+                            </div>
+                            <h3 class="font-bold text-cream text-base sm:text-lg leading-snug">
+                                ${product.name}
+                            </h3>
+                            <p class="text-sm text-cream/70 mt-1.5 leading-relaxed">
+                                ${product.description}
+                            </p>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-gold/15 flex items-center justify-between gap-2">
+                            <span class="font-bold text-lg text-gold">
+                                ${formatARS(product.price)}
+                            </span>
+
+                            ${qty === 0 ? `
+                                <button
+                                    onclick="addProductToCart('${product.id}')"
+                                    class="bg-terracotta hover:bg-terracotta-dark active:scale-95 text-white font-semibold text-sm px-4 py-2 rounded-xl transition shadow-md cursor-pointer">
+                                    + Agregar
+                                </button>
+                            ` : `
+                                <div class="flex items-center gap-1 bg-obsidian rounded-xl p-1 border border-gold/30">
+                                    <button
+                                        onclick="updateCartKeyQty('${key}', -1)"
+                                        class="w-8 h-8 rounded-lg bg-carddark text-cream font-bold hover:bg-gold/20 active:scale-90 transition flex items-center justify-center cursor-pointer"
+                                        aria-label="Quitar uno">
+                                        −
+                                    </button>
+                                    <span class="w-7 text-center font-bold text-sm text-gold">${qty}</span>
+                                    <button
+                                        onclick="updateCartKeyQty('${key}', 1)"
+                                        class="w-8 h-8 rounded-lg bg-terracotta text-white font-bold hover:bg-terracotta-dark active:scale-90 transition flex items-center justify-center cursor-pointer"
+                                        aria-label="Agregar uno">
+                                        +
+                                    </button>
+                                </div>
+                            `}
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function getCartTotals() {
+            let count = 0;
+            let total = 0;
+            for (const item of Object.values(cart)) {
+                count += item.qty;
+                total += item.price * item.qty;
+            }
+            return { count, total };
+        }
+
+        function updateUI() {
+            const { count, total } = getCartTotals();
+
+            document.getElementById("header-cart-count").textContent = count;
+            document.getElementById("floating-cart-count").textContent = count;
+            document.getElementById("floating-cart-total").textContent = formatARS(total);
+            document.getElementById("cart-subtotal").textContent = formatARS(total);
+
+            const floatingBar = document.getElementById("floating-cart-bar");
+            if (count > 0) {
+                floatingBar.classList.remove("hidden");
+            } else {
+                floatingBar.classList.add("hidden");
+            }
+
+            renderProducts();
+
+            const list = document.getElementById("cart-items-list");
+            const emptyMsg = document.getElementById("empty-cart-message");
+            const checkoutSections = document.getElementById("checkout-sections");
+            const cartFooter = document.getElementById("cart-footer");
+            const clearBtn = document.getElementById("clear-cart-btn");
+
+            if (count === 0) {
+                list.innerHTML = "";
+                emptyMsg.classList.remove("hidden");
+                checkoutSections.classList.add("hidden");
+                cartFooter.classList.add("hidden");
+                clearBtn.classList.add("hidden");
+            } else {
+                emptyMsg.classList.add("hidden");
+                checkoutSections.classList.remove("hidden");
+                cartFooter.classList.remove("hidden");
+                clearBtn.classList.remove("hidden");
+
+                list.innerHTML = Object.entries(cart).map(([key, item]) => `
+                    <div class="bg-carddark rounded-2xl p-3 border border-gold/20 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-2xl shrink-0">${item.emoji}</span>
+                            <div class="min-w-0">
+                                <p class="font-semibold text-sm text-cream leading-tight">
+                                    ${item.name}
+                                </p>
+                                ${item.variantLabel ? `<span class="inline-block text-[11px] font-semibold text-gold bg-gold/10 px-2 py-0.5 rounded-full mt-1">${item.variantLabel}</span>` : ''}
+                                <p class="text-xs text-cream/70 mt-1">
+                                    ${formatARS(item.price)} c/u • <span class="font-bold text-gold">${formatARS(item.price * item.qty)}</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end gap-1.5 shrink-0">
+                            <div class="flex items-center gap-1 bg-obsidian rounded-xl p-1 border border-gold/25">
+                                <button onclick="updateCartKeyQty('${key}', -1)" class="w-7 h-7 rounded-lg bg-carddark text-cream font-bold hover:bg-gold/20 flex items-center justify-center text-sm cursor-pointer">−</button>
+                                <span class="w-6 text-center font-bold text-sm text-gold">${item.qty}</span>
+                                <button onclick="updateCartKeyQty('${key}', 1)" class="w-7 h-7 rounded-lg bg-terracotta text-white font-bold hover:bg-terracotta-dark flex items-center justify-center text-sm cursor-pointer">+</button>
+                            </div>
+                            <button onclick="removeCartItem('${key}')" class="text-[11px] text-cream/55 hover:text-terracotta transition cursor-pointer">Eliminar</button>
+                        </div>
+                    </div>
+                `).join("");
+            }
+        }
+
+        function openCart() {
+            updateUI();
+            document.getElementById("cart-modal").classList.remove("hidden");
+            document.body.classList.add("overflow-hidden");
+        }
+
+        function closeCart() {
+            document.getElementById("cart-modal").classList.add("hidden");
+            document.body.classList.remove("overflow-hidden");
+        }
+
+        function toggleDeliveryFields() {
+            const delivery = document.querySelector('input[name="deliveryType"]:checked').value;
+            const addrContainer = document.getElementById("address-container");
+            if (delivery === "Envío a domicilio") {
+                addrContainer.classList.remove("hidden");
+            } else {
+                addrContainer.classList.add("hidden");
+            }
+        }
+
+        function togglePaymentFields() {
+            const payment = document.querySelector('input[name="paymentType"]:checked').value;
+            const transferNote = document.getElementById("transfer-note");
+            const cashContainer = document.getElementById("cash-change-container");
+            if (payment === "Efectivo") {
+                transferNote.classList.add("hidden");
+                cashContainer.classList.remove("hidden");
+            } else {
+                transferNote.classList.remove("hidden");
+                cashContainer.classList.add("hidden");
+            }
+        }
+
+        function buildOrderMessage() {
+            const { count, total } = getCartTotals();
+            if (count === 0) {
+                showToast("Agregá al menos un producto", "⚠️");
+                return null;
+            }
+
+            const name = document.getElementById("customer-name").value.trim();
+            const delivery = document.querySelector('input[name="deliveryType"]:checked').value;
+            const address = document.getElementById("customer-address").value.trim();
+            const payment = document.querySelector('input[name="paymentType"]:checked').value;
+            const cashAmount = document.getElementById("cash-amount").value.trim();
+            const notes = document.getElementById("customer-notes").value.trim();
+
+            if (!name) {
+                showToast("Por favor, ingresá tu nombre", "⚠️");
+                document.getElementById("customer-name").focus();
+                return null;
+            }
+
+            if (delivery === "Envío a domicilio" && !address) {
+                showToast("Por favor, indicá la dirección de envío", "⚠️");
+                document.getElementById("customer-address").focus();
+                return null;
+            }
+
+            let lines = [];
+            lines.push(`*¡Hola Deliciouse Facture!* 🥐`);
+            lines.push(`Quiero hacer el siguiente pedido:\n`);
+            lines.push(`*Detalle del pedido:*`);
+
+            for (const item of Object.values(cart)) {
+                const variantText = item.variantLabel ? ` (${item.variantLabel})` : "";
+                lines.push(`• ${item.qty}x ${item.name}${variantText} — ${formatARS(item.price * item.qty)}`);
+            }
+
+            lines.push(`\n*Total:* ${formatARS(total)}`);
+            lines.push(`*Modalidad:* ${delivery}`);
+            if (delivery === "Envío a domicilio") {
+                lines.push(`*Dirección:* ${address}`);
+            }
+
+            lines.push(`*Medio de pago:* ${payment}`);
+            if (payment === "Efectivo" && cashAmount) {
+                lines.push(`*Abono con:* ${cashAmount}`);
+            } else if (payment === "Transferencia") {
+                lines.push(`_(Por favor pasame el Alias/CBU para transferir)_`);
+            }
+
+            lines.push(`*Cliente:* ${name}`);
+            if (notes) {
+                lines.push(`*Notas:* ${notes}`);
+            }
+
+            return lines.join("\n");
+        }
+
+        function sendWhatsAppOrder() {
+            const message = buildOrderMessage();
+            if (!message) return;
+
+            const encoded = encodeURIComponent(message);
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+            window.open(url, "_blank");
+            showToast("¡Abriendo WhatsApp con tu pedido!", "🚀");
+        }
+
+        function requestEventQuote() {
+            const message = [
+                "*¡Hola Deliciouse Facture!* 🎉",
+                "Quiero consultar un presupuesto personalizado para un evento (entre 10 y 30 personas).",
+                "",
+                "• Tipo de evento (cumpleaños, reunión, cena):",
+                "• Cantidad aproximada de personas:",
+                "• Fecha estimada:",
+                "• ¿Qué opciones nos recomiendan?"
+            ].join("\n");
+
+            const encoded = encodeURIComponent(message);
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+            window.open(url, "_blank");
+            showToast("¡Abriendo WhatsApp para tu presupuesto!", "🎉");
+        }
+
+        function copyOrderSummary() {
+            const message = buildOrderMessage();
+            if (!message) return;
+
+            const textarea = document.createElement("textarea");
+            textarea.value = message;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast("¡Resumen copiado! Ya podés pegarlo", "📋");
+            } catch (err) {
+                showToast("No se pudo copiar automáticamente", "⚠️");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        window.onload = function () {
+            renderCategories();
+            renderProducts();
+            updateUI();
+        };
+    </script>
+</body>
+</html>
