@@ -115,7 +115,7 @@
                     Armá tu pedido y enviánoslo directo por WhatsApp
                 </h2>
                 <p class="text-cream/80 text-sm sm:text-base">
-                    Elegí tus pizzas pre listas, empanadas (media docena o docena), tartas, promo cena o sándwiches de milanesa (<strong class="text-gold-soft">solo o en combo con papas fritas</strong>).
+                    Elegí tus pizzas artesanales, empanadas (media docena o docena), tartas, promo cena o sándwiches de milanesa (<strong class="text-gold-soft">solo o en combo con papas fritas</strong>).
                 </p>
             </div>
             <div class="absolute -right-4 -bottom-6 text-8xl sm:text-9xl opacity-10 select-none pointer-events-none">
@@ -386,7 +386,7 @@
          */
         const CATEGORIES = [
             "Todas",
-            "Pizzas Pre Listas",
+            "Pizzas",
             "Empanadas",
             "Tartas",
             "Promo Cena",
@@ -398,9 +398,10 @@
          */
         const PRICE_LIST = {
             pizzaMuzza: 9000,
-            pizzaMuzzaHuevo: 10500,
-            pizzaMuzzaJamon: 12000,
-            pizzaCalabreza: 14000,
+            pizzaNapolitana: 15000,
+            pizzaConHuevo: 10500,
+            pizzaCalabresa: 14000,
+            pizzaConJamon: 12000,
 
             empCarneMedia: 9000,
             empCarneDocena: 17000,
@@ -422,41 +423,49 @@
         };
 
         /**
-         * Catálogo exacto con precios actualizados, medias docenas, tartas y variantes para Sándwiches
+         * Catálogo exacto con precios actualizados, pizzas sin "pre listas", medias docenas, tartas y variantes para Sándwiches
          */
         const PRODUCTS = [
-            // Pizzas Pre Listas
+            // Pizzas
             {
-                id: "pizza-muzza",
-                category: "Pizzas Pre Listas",
-                name: "Muzzarella",
-                description: "Pizza pre lista artesanal con abundante muzzarella y salsa casera.",
+                id: "pizza-muzzarella",
+                category: "Pizzas",
+                name: "Pizza Muzzarella",
+                description: "Masa artesanal con abundante muzzarella y salsa casera.",
                 price: PRICE_LIST.pizzaMuzza,
                 emoji: "🍕"
             },
             {
-                id: "pizza-muzza-huevo",
-                category: "Pizzas Pre Listas",
-                name: "Muzzarella y huevo",
+                id: "pizza-napolitana",
+                category: "Pizzas",
+                name: "Pizza Napolitana",
+                description: "Muzzarella artesanal con rodajas de tomate fresco y condimentos.",
+                price: PRICE_LIST.pizzaNapolitana,
+                emoji: "🍅"
+            },
+            {
+                id: "pizza-con-huevo",
+                category: "Pizzas",
+                name: "Pizza con Huevo",
                 description: "Nuestra clásica muzzarella artesanal con huevo.",
-                price: PRICE_LIST.pizzaMuzzaHuevo,
+                price: PRICE_LIST.pizzaConHuevo,
                 emoji: "🥚"
             },
             {
-                id: "pizza-muzza-jamon",
-                category: "Pizzas Pre Listas",
-                name: "Muzzarella y jamón",
-                description: "Abundante muzzarella derretida con jamón cocido.",
-                price: PRICE_LIST.pizzaMuzzaJamon,
-                emoji: "🧀"
+                id: "pizza-calabresa",
+                category: "Pizzas",
+                name: "Pizza Calabresa",
+                description: "Muzzarella artesanal con fetas de calabresa bien sabrosa.",
+                price: PRICE_LIST.pizzaCalabresa,
+                emoji: "🌶️"
             },
             {
-                id: "pizza-calabreza",
-                category: "Pizzas Pre Listas",
-                name: "Calabreza",
-                description: "Muzzarella artesanal con fetas de calabreza bien sabrosa.",
-                price: PRICE_LIST.pizzaCalabreza,
-                emoji: "🌶️"
+                id: "pizza-con-jamon",
+                category: "Pizzas",
+                name: "Pizza con Jamón",
+                description: "Abundante muzzarella derretida con jamón cocido.",
+                price: PRICE_LIST.pizzaConJamon,
+                emoji: "🧀"
             },
 
             // Empanadas (media docena y docena)
@@ -539,7 +548,7 @@
             {
                 id: "promo-cena",
                 category: "Promo Cena",
-                name: "2 Muzzas + 6 Empanadas de carne",
+                name: "2 Pizzas Muzzarella + 6 Empanadas de carne",
                 description: "¡La solución para la cena! Rápido, práctico y rendidor para compartir.",
                 price: PRICE_LIST.promoCena,
                 emoji: "🔥",
